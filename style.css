@@ -1,0 +1,193 @@
+/* Atlantis CWRP loading screen. Colours are the gamemode's own
+   (core/ui/vendor/cl_vtheme.lua). Written for old embedded browsers too:
+   no flexbox/grid, prefixed animations, sizes in rem (set from the window
+   height in loading.js so 1rem = 16px at 1080p). */
+
+* { margin: 0; padding: 0; -webkit-box-sizing: border-box; box-sizing: border-box; }
+
+html, body {
+	width: 100%; height: 100%; overflow: hidden;
+	background: #080c10; color: #f1f5f8;
+	font-family: "Barlow", "Segoe UI", Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	cursor: default; -webkit-user-select: none; user-select: none;
+}
+
+.chakra, #title .name, .label, .stage, .current, #manifest .head, .numbers {
+	font-family: "Chakra Petch", "Bahnschrift", "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------- Backdrop ---------- */
+#bg, .slide, .shade-left, .shade-bottom, .grid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.slide {
+	background-size: cover; background-position: center;
+	opacity: 0;
+	-webkit-transition: opacity 1.6s ease, -webkit-transform 9s linear;
+	transition: opacity 1.6s ease, transform 9s linear;
+	-webkit-transform: scale(1); transform: scale(1);
+}
+.slide.on { opacity: 1; -webkit-transform: scale(1.08); transform: scale(1.08); }
+
+.shade-left {
+	background: -webkit-linear-gradient(left, rgba(3,6,10,.95) 0%, rgba(3,6,10,.6) 40%, rgba(3,6,10,.1) 70%, rgba(3,6,10,.4) 100%);
+	background: linear-gradient(to right, rgba(3,6,10,.95) 0%, rgba(3,6,10,.6) 40%, rgba(3,6,10,.1) 70%, rgba(3,6,10,.4) 100%);
+}
+.shade-bottom {
+	top: auto; bottom: 0; height: 22rem;
+	background: -webkit-linear-gradient(top, rgba(3,6,10,0) 0%, rgba(3,6,10,.9) 100%);
+	background: linear-gradient(to bottom, rgba(3,6,10,0) 0%, rgba(3,6,10,.9) 100%);
+}
+.grid {
+	background-image:
+		-webkit-linear-gradient(rgba(120,160,190,.035) 1px, transparent 1px),
+		-webkit-linear-gradient(left, rgba(120,160,190,.035) 1px, transparent 1px);
+	background-image:
+		linear-gradient(rgba(120,160,190,.035) 1px, transparent 1px),
+		linear-gradient(to right, rgba(120,160,190,.035) 1px, transparent 1px);
+	background-size: 4rem 4rem;
+}
+
+/* ---------- Title ---------- */
+#title { position: absolute; left: 7.5rem; top: 12rem; width: 60rem; }
+/* The server emblem, with a teal glow taken from its nebula so it sits
+   alongside the gold accents rather than against them. */
+#title .logo { position: absolute; left: -0.75rem; top: -1.6rem; width: 8.5rem; height: 8.5rem; }
+#title .logo img {
+	position: relative; width: 100%; height: 100%;
+	-webkit-filter: drop-shadow(0 .3rem .8rem rgba(0,0,0,.6)) saturate(.85);
+	filter: drop-shadow(0 .3rem .8rem rgba(0,0,0,.6)) saturate(.85);
+}
+#title .logo .glow {
+	position: absolute; left: -45%; top: -45%; width: 190%; height: 190%;
+	background: -webkit-radial-gradient(center, circle, rgba(40,170,200,.32) 0%, rgba(40,170,200,.10) 35%, rgba(40,170,200,0) 62%);
+	background: radial-gradient(circle at center, rgba(40,170,200,.32) 0%, rgba(40,170,200,.10) 35%, rgba(40,170,200,0) 62%);
+	-webkit-animation: breathe 6s ease-in-out infinite; animation: breathe 6s ease-in-out infinite;
+}
+#title .name {
+	margin-left: 9.25rem; padding-top: .35rem;
+	font-size: 4.875rem; line-height: 1; font-weight: 700; letter-spacing: .75rem;
+	text-shadow: 0 .2rem 1.2rem rgba(0,0,0,.6);
+	white-space: nowrap;
+}
+#title .tagline {
+	margin-left: 9.375rem; margin-top: .9rem;
+	font-size: 1.25rem; letter-spacing: .375rem; color: #a9b6c1; font-weight: 500;
+}
+#title .rule {
+	margin-top: 1.75rem; width: 32.5rem; height: 1px;
+	background: -webkit-linear-gradient(left, #f5b83d, rgba(245,184,61,0));
+	background: linear-gradient(to right, #f5b83d, rgba(245,184,61,0));
+}
+#title .deploy { margin-top: 1.75rem; }
+.label { font-size: .75rem; letter-spacing: .2rem; color: #8fa0ae; font-weight: 700; }
+#title .map {
+	margin-top: .35rem; font-family: "Chakra Petch", "Bahnschrift", sans-serif;
+	font-size: 2.25rem; font-weight: 700; letter-spacing: .15rem; color: #f1f5f8;
+	max-width: 46rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#title .sub { margin-top: .2rem; font-size: 1rem; color: #7d8c99; }
+
+/* ---------- Progress ---------- */
+#progress { position: absolute; left: 7.5rem; bottom: 7rem; width: 48rem; }
+
+.stages { height: 2rem; margin-bottom: 1.6rem; white-space: nowrap; }
+.stage {
+	display: inline-block; width: 11.5rem; margin-right: .6rem; padding-top: .7rem;
+	border-top: 3px solid #26333f; color: #56646f;
+	font-size: .8rem; font-weight: 700; letter-spacing: .18rem;
+	-webkit-transition: border-color .4s, color .4s; transition: border-color .4s, color .4s;
+}
+.stage i { display: none; }
+.stage.done { border-top-color: rgba(245,184,61,.45); color: #93a3b0; }
+.stage.active { border-top-color: #f5b83d; color: #f5b83d; }
+.stage.active i {
+	display: inline-block; width: .45rem; height: .45rem; margin-right: .5rem; vertical-align: .1rem;
+	background: #f5b83d; -webkit-animation: pulse 1.2s infinite; animation: pulse 1.2s infinite;
+}
+
+.current {
+	font-size: 1.75rem; font-weight: 700; letter-spacing: .05rem; color: #f1f5f8;
+	white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.current-sub { margin-top: .25rem; font-size: 1rem; color: #a9b6c1; height: 1.4rem; }
+
+.bar {
+	position: relative; margin-top: 1rem; height: .5rem; overflow: hidden;
+	background: #1a242e; border: 1px solid #22303d;
+}
+.bar .fill {
+	position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+	background: #f5b83d; box-shadow: 0 0 1rem rgba(245,184,61,.7);
+	-webkit-transition: width .8s ease; transition: width .8s ease;
+}
+.bar .sheen {
+	position: absolute; top: 0; bottom: 0; width: 8rem; left: -8rem;
+	background: -webkit-linear-gradient(left, rgba(255,255,255,0), rgba(255,255,255,.25), rgba(255,255,255,0));
+	background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,.25), rgba(255,255,255,0));
+	-webkit-animation: sheen 2.4s linear infinite; animation: sheen 2.4s linear infinite;
+}
+
+.numbers { position: relative; margin-top: .75rem; height: 1.5rem; font-size: 1.05rem; font-weight: 600; color: #dce4ea; letter-spacing: .05rem; }
+.numbers .right, #footer .right { position: absolute; right: 0; top: 0; }
+.numbers .dim { color: #7d8c99; font-weight: 600; }
+.status { margin-top: .5rem; font-size: .9rem; color: #6b7a86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Manifest ---------- */
+#manifest {
+	position: absolute; right: 4rem; top: 12rem; width: 27rem;
+	background: rgba(11,17,23,.82); border: 1px solid #22303d;
+}
+#manifest:before {
+	content: ""; position: absolute; left: -1px; top: -1px; width: 3rem; height: 2px; background: #f5b83d;
+}
+#manifest .head {
+	position: relative; padding: 1rem 1.25rem .9rem; border-bottom: 1px solid #1c2733;
+	font-size: .8rem; font-weight: 700; letter-spacing: .22rem; color: #b5c1cb;
+}
+#manifest .head .count { position: absolute; right: 1.25rem; color: #6b7a86; letter-spacing: .1rem; }
+.row { position: relative; height: 2.6rem; padding: 0 1.25rem; border-bottom: 1px solid rgba(28,39,51,.6); white-space: nowrap; }
+.row .mark {
+	position: absolute; left: 1.25rem; top: .95rem; width: .7rem; height: .7rem;
+	border: 1px solid #33424f;
+}
+.row .t {
+	position: absolute; left: 2.6rem; right: 6.5rem; top: .7rem;
+	font-size: .95rem; color: #93a3b0; overflow: hidden; text-overflow: ellipsis;
+}
+.row .s { position: absolute; right: 1.25rem; top: .7rem; font-size: .9rem; color: #6b7a86; font-weight: 600; }
+.row.active { background: rgba(245,184,61,.07); }
+.row.active .mark { border-color: #f5b83d; background: #f5b83d; -webkit-animation: pulse 1.2s infinite; animation: pulse 1.2s infinite; }
+.row.active .t { color: #f1f5f8; }
+.row.active .s { color: #f5b83d; }
+.row.done .mark { border-color: rgba(245,184,61,.5); background: rgba(245,184,61,.5); }
+.row.done .t { color: #5e6d79; }
+.row.done .s { color: #4e5c68; }
+#manifest .foot { padding: .8rem 1.25rem .9rem; font-size: .85rem; color: #6b7a86; line-height: 1.35; }
+
+/* ---------- Footer ---------- */
+#footer {
+	position: absolute; left: 7.5rem; right: 4rem; bottom: 2.6rem; height: 1.4rem;
+	font-size: .95rem; color: #a9b6c1;
+}
+#footer .dot {
+	display: inline-block; width: .5rem; height: .5rem; margin-right: .75rem; vertical-align: .1rem;
+	background: #7dd87a; -webkit-animation: pulse 2s infinite; animation: pulse 2s infinite;
+}
+#footer .right { color: #55636f; font-size: .85rem; }
+#creditText { color: #8a98a4; font-style: italic; }
+#creditText:not(:empty) { margin-right: 1.25rem; }
+
+/* ---------- Debug log (?debug=1) ---------- */
+#debug {
+	display: none; position: absolute; right: 1rem; bottom: 1rem; width: 44rem; max-height: 60%;
+	overflow: hidden; padding: .75rem; background: rgba(0,0,0,.85); border: 1px solid #f5b83d;
+	font: 12px/1.4 Consolas, monospace; color: #cfe; z-index: 10; white-space: pre-wrap; word-wrap: break-word;
+}
+body.debugging #debug { display: block; }
+
+@-webkit-keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@-webkit-keyframes breathe { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+@keyframes breathe { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+@-webkit-keyframes sheen { from { left: -8rem; } to { left: 100%; } }
+@keyframes sheen { from { left: -8rem; } to { left: 100%; } }

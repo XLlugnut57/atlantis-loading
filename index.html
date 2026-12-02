@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Atlantis CWRP</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Chakra+Petch:600,700|Barlow:400,500,600">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="bg">
+	<div class="slide" id="slideA"></div>
+	<div class="slide" id="slideB"></div>
+</div>
+<div class="shade-left"></div>
+<div class="shade-bottom"></div>
+<div class="grid"></div>
+
+<!-- Title: the same block the in-game title screen draws -->
+<div id="title">
+	<div class="logo"><div class="glow"></div><img src="img/logo.png" alt=""></div>
+	<div class="name" id="serverName">ATLANTIS CWRP</div>
+	<div class="tagline" id="tagline">CLONE WARS · SEMI-SERIOUS</div>
+	<div class="rule"></div>
+	<div class="deploy">
+		<div class="label">DEPLOYING TO</div>
+		<div class="map" id="mapName">—</div>
+		<div class="sub" id="gamemode"></div>
+	</div>
+</div>
+
+<!-- Right: the heaviest content, ticked off as it arrives -->
+<div id="manifest">
+	<div class="head"><span>SUPPLY MANIFEST</span><span class="count" id="manifestCount"></span></div>
+	<div id="manifestList"></div>
+	<div class="foot" id="manifestFoot"></div>
+</div>
+
+<!-- Bottom left: progress -->
+<div id="progress">
+	<div class="stages" id="stages">
+		<div class="stage" data-stage="0"><i></i>CONNECT</div>
+		<div class="stage" data-stage="1"><i></i>WORKSHOP</div>
+		<div class="stage" data-stage="2"><i></i>SERVER FILES</div>
+		<div class="stage" data-stage="3"><i></i>DEPLOY</div>
+	</div>
+	<div class="current" id="currentTitle">Establishing link…</div>
+	<div class="current-sub" id="currentSub">&nbsp;</div>
+	<div class="bar"><div class="fill" id="barFill"></div><div class="sheen"></div></div>
+	<div class="numbers">
+		<span id="bytesText">&nbsp;</span>
+		<span class="right" id="itemsText">&nbsp;</span>
+	</div>
+	<div class="status" id="statusText">&nbsp;</div>
+</div>
+
+<div id="footer">
+	<span class="dot"></span><span id="footerText">Linking to the Republic network</span>
+	<span class="right"><span id="creditText"></span><span id="versionText"></span></span>
+</div>
+
+<div id="debug"></div>
+
+<script src="sizes.js"></script>
+<script src="loading.js"></script>
+</body>
+</html>
