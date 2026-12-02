@@ -140,6 +140,14 @@ html, body {
 #manifest:before {
 	content: ""; position: absolute; left: -1px; top: -1px; width: 3rem; height: 2px; background: #f5b83d;
 }
+#manifest .total { padding: 1.3rem 1.25rem 1.2rem; border-bottom: 1px solid #1c2733; background: rgba(245,184,61,.05); }
+#manifest .total .big {
+	margin-top: .3rem; font-family: "Chakra Petch", "Bahnschrift", sans-serif;
+	font-size: 3rem; line-height: 1; font-weight: 700; color: #f5b83d; letter-spacing: .05rem;
+	text-shadow: 0 0 1.2rem rgba(245,184,61,.35);
+}
+#manifest .total .note { margin-top: .55rem; font-size: .9rem; line-height: 1.35; color: #a9b6c1; }
+#manifest .total .note b { color: #dce4ea; font-weight: 600; }
 #manifest .head {
 	position: relative; padding: 1rem 1.25rem .9rem; border-bottom: 1px solid #1c2733;
 	font-size: .8rem; font-weight: 700; letter-spacing: .22rem; color: #b5c1cb;

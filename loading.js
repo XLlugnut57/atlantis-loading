@@ -114,13 +114,14 @@
 	// ------------------------------------------------------------------ content data
 	var DATA = window.WORKSHOP_SIZES || { items: [], generated: "" };
 	var items = DATA.items.slice().sort(function (a, b) { return b.download - a.download; });
-	var byId = {}, byTitle = [], totalBytes = 0;
+	var byId = {}, byTitle = [], totalBytes = 0, diskBytes = 0;
 	for (var i = 0; i < items.length; i++) {
 		var it = items[i];
 		it.key = norm(it.title);
 		byId[it.id] = it;
 		if (it.key.length >= 5) byTitle.push(it);
 		totalBytes += it.download;
+		diskBytes += it.disk || it.download; // older direct-file items: at least their download
 	}
 	byTitle.sort(function (a, b) { return b.key.length - a.key.length; }); // longest title wins
 
@@ -185,7 +186,7 @@
 			title = current.title;
 			sub = fmtBytes(current.download) + " download" + (current.disk ? " · " + fmtBytes(current.disk) + " on disk" : "");
 			fill = totalBytes ? (doneBytes + current.download * 0.5) / totalBytes : 0;
-			bytesHtml = fmtBytes(doneBytes) + ' <span class="dim">of up to ' + fmtBytes(totalBytes) + "</span>";
+			bytesHtml = fmtBytes(doneBytes) + ' <span class="dim">of ' + fmtBytes(totalBytes) + " downloaded</span>";
 			countText = (doneCount + 1) + " / " + items.length + " items";
 		} else if (stage === STAGE_FILES) {
 			title = lastFile ? lastFile.split("/").pop() : "Server files";
@@ -202,7 +203,7 @@
 			countText = "";
 		} else {
 			title = "Establishing link…";
-			sub = "Up to " + fmtBytes(totalBytes) + " of Workshop content · less if you have it already";
+			sub = "Only " + fmtBytes(totalBytes) + " to download · less if you have some of it already";
 			fill = 0.02;
 			bytesHtml = "&nbsp;";
 			countText = items.length + " Workshop items";
@@ -231,8 +232,11 @@
 				manifestRows[r].getElementsByTagName("span")[2].textContent = fmtBytes(shown[r].download);
 			}
 			var rest = items.length - shown.length;
-			setText("manifestFoot", (rest > 0 ? "+ " + rest + " more items · " : "") + fmtBytes(totalBytes) + " at most" +
-				(DATA.generated ? " · sizes from " + DATA.generated : ""));
+			setText("manifestFoot", (rest > 0 ? "+ " + rest + " more items" : "") +
+				(DATA.generated ? (rest > 0 ? " · " : "") + "sizes from " + DATA.generated : ""));
+			setText("totalBig", fmtBytes(totalBytes));
+			$("totalNote").innerHTML = "Compressed for the trip: it unpacks to <b>" + fmtBytes(diskBytes) +
+				"</b> on disk. Anything you already have is skipped.";
 			manifestBuilt = true;
 		}
 		for (var k = 0; k < shown.length; k++) {
