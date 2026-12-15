@@ -29,7 +29,7 @@
 			"img/attes.jpg", "img/501st.jpg", "img/clones.jpg", "img/kaashyk.jpg",
 			"img/venators.jpg",
 			{ src: "img/mustafar.jpg", credit: "Art by A. McBride", position: "center bottom" },
-			"img/trenches.jpg"
+			"img/trenches.jpg", "img/rain.jpg"
 		],
 		slideSeconds: 7,
 		manifestRows: 8,
