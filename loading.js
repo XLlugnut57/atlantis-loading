@@ -42,7 +42,8 @@
 		// rp_/gm_ prefix, version tags like _v3 or _final, and the
 		// underscores are dropped ("rp_venator_v3" shows as "Venator").
 		maps: {
-			"rp_venator_v3": { name: "Venator-class Star Destroyer", subtitle: "Republic Navy · In orbit" }
+			"rp_venator_v3": { name: "Venator-class Star Destroyer", subtitle: "Republic Navy · In orbit" },
+			"rp_arquitens_swt": { name: "Arquitens Atlantis" }
 		}
 	};
 
