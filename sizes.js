@@ -2,14 +2,8 @@
 //   python C:\projects\workshop-sizes\workshop_sizes.py 3817352993 --extra "3821057428=SWT Content" "3833889467=Atlantis Gear" 1932352136 1801722943 --js C:/projects/atlantis-loading/sizes.js
 // then commit and push this file.
 window.WORKSHOP_SIZES = {
- "generated": "2026-12-15",
+ "generated": "2026-12-19",
  "items": [
-  {
-   "id": "3622448623",
-   "title": "SW : Arquitens Class Cruiser",
-   "download": 566691600,
-   "disk": 1775429480
-  },
   {
    "id": "3034548680",
    "title": "[UPDATED] Samuel Kim Star Wars Music Collection",
@@ -19,8 +13,8 @@ window.WORKSHOP_SIZES = {
   {
    "id": "3821057428",
    "title": "SWT Content",
-   "download": 354742048,
-   "disk": 689269100
+   "download": 355303776,
+   "disk": 689357860
   },
   {
    "id": "3111133265",
@@ -33,6 +27,12 @@ window.WORKSHOP_SIZES = {
    "title": "Gargantuan SWTOR Prop Pack",
    "download": 303630192,
    "disk": 1857200329
+  },
+  {
+   "id": "3857550253",
+   "title": "Arquitens Atlantis",
+   "download": 284951456,
+   "disk": 739306191
   },
   {
    "id": "3828675082",
@@ -255,12 +255,6 @@ window.WORKSHOP_SIZES = {
    "title": "VoidCases | Content",
    "download": 10327136,
    "disk": 29785110
-  },
-  {
-   "id": "757604550",
-   "title": "[wOS] Animation Extension - Base (Full Version)",
-   "download": 10064832,
-   "disk": 24543036
   },
   {
    "id": "414296692",
@@ -553,8 +547,8 @@ window.WORKSHOP_SIZES = {
   {
    "id": "3845784845",
    "title": "Destructible Walls",
-   "download": 89824,
-   "disk": 353159
+   "download": 97552,
+   "disk": 388332
   },
   {
    "id": "2179121528",
